@@ -1,5 +1,4 @@
 import 'package:sxwnl_spa_dart/sxwnl_spa_dart.dart';
-import 'package:sxwnl_spa_dart/src/sxwnl/delta_t.dart';
 import 'package:test/test.dart';
 
 void main() {
@@ -36,7 +35,8 @@ void main() {
       expect(result.jdSuo, closeTo(9543.9993147274, 1e-8));
     });
 
-    test('msc keeps the original solar and lunar horizontal coordinates', () {
+    // Reference values from sxwnl eph.js with this package’s ΔT table.
+    test('msc reproduces solar and lunar horizontal coordinates', () {
       msc.calc(
         9203.5,
         116.4 * 3.141592653589793 / 180,
@@ -44,16 +44,16 @@ void main() {
         .05,
       );
 
-      expect(msc.mDJ, closeTo(5.080294119961927, 1e-10));
-      expect(msc.mDW, closeTo(-.3118640454624751, 1e-10));
-      expect(msc.mPJ, closeTo(5.080294119961927, 1e-10));
-      expect(msc.mPW, closeTo(-.3118640454624751, 1e-10));
-      expect(msc.sDJ, closeTo(1.8803719744526024, 1e-10));
-      expect(msc.sDW, closeTo(.28493110855189174, 1e-10));
-      expect(msc.sPJ, closeTo(1.8803719744526024, 1e-10));
-      expect(msc.sPW, closeTo(.2859134590654813, 1e-10));
-      expect(msc.sCJ2, closeTo(6.181538709527393, 1e-10));
-      expect(msc.sCW2, closeTo(-.0440052048745766, 1e-10));
+      expect(msc.mDJ, closeTo(5.080289783763154, 1e-10));
+      expect(msc.mDW, closeTo(-.31185978966124395, 1e-10));
+      expect(msc.mPJ, closeTo(5.080289783763154, 1e-10));
+      expect(msc.mPW, closeTo(-.31185978966124395, 1e-10));
+      expect(msc.sDJ, closeTo(1.880367733168022, 1e-10));
+      expect(msc.sDW, closeTo(0.2849267430621629, 1e-10));
+      expect(msc.sPJ, closeTo(1.880367733168022, 1e-10));
+      expect(msc.sPW, closeTo(0.2859091087225282, 1e-10));
+      expect(msc.sCJ2, closeTo(6.18153870960691, 1e-10));
+      expect(msc.sCW2, closeTo(-.04400520486665381, 1e-10));
       expect(msc.mIll, closeTo(.9991329560302329, 1e-10));
     });
 
@@ -64,14 +64,14 @@ void main() {
       expect(rsGS.Zjd, closeTo(9720.234924486316, 1e-8));
       expect(result.lx, 'T');
       expect(result.jd, closeTo(9720.24103126692, 1e-7));
-      expect(result.zxJ, closeTo(-.44061165494877486, 1e-7));
+      expect(result.zxJ, closeTo(-.4406051106832862, 1e-7));
       expect(result.zxW, closeTo(1.1384233571550517, 1e-7));
       expect(result.sf, closeTo(1.0386370162302527, 1e-7));
       expect(result.dw, closeTo(298.00264568454094, 1e-4));
       expect(result.tt, closeTo(.0016033124655390615, 1e-8));
     });
 
-    test('rsGS.jieX generates the original centerline and limits', () {
+    test('rsGS.jieX generates the centerline and limits', () {
       rsGS.init(9719.5, 7); // 2026-08-12 total solar eclipse.
       final result = rsGS.jieX(9719.5);
 
@@ -80,14 +80,14 @@ void main() {
       expect(result.L4, hasLength(234));
       expect(result.L2, hasLength(502));
       expect(result.L6, hasLength(410));
-      expect(result.L0.first, closeTo(1.9808243286262908, 1e-7));
+      expect(result.L0.first, closeTo(1.9808308729136073, 1e-7));
       expect(result.L0[1], closeTo(1.3120089908749715, 1e-7));
       expect(
         result.L0[result.L0.length - 2],
-        closeTo(.09296145675234158, 1e-7),
+        closeTo(0.09296800102510616, 1e-7),
       );
-      expect(result.L3.first, closeTo(1.8973368044045813, 1e-7));
-      expect(result.L4.first, closeTo(2.059878677641059, 1e-7));
+      expect(result.L3.first, closeTo(1.8973433486918978, 1e-7));
+      expect(result.L4.first, closeTo(2.0598852219283756, 1e-7));
     });
 
     test('rsGS.jieX2 generates closed global eclipse curves', () {
@@ -97,10 +97,10 @@ void main() {
       expect(result.p1, hasLength(402));
       expect(result.p2, hasLength(402));
       expect(result.p3, hasLength(402));
-      expect(result.p1.first, closeTo(-.4379944723748892, 1e-10));
+      expect(result.p1.first, closeTo(-.4379879281021246, 1e-10));
       expect(result.p1[1], closeTo(1.2127349644483645, 1e-10));
-      expect(result.p2.first, closeTo(.3800612297656656, 1e-10));
-      expect(result.p3.first, closeTo(.12163932594757654, 1e-10));
+      expect(result.p2.first, closeTo(0.3800677740384302, 1e-10));
+      expect(result.p3.first, closeTo(0.12164587022034112, 1e-10));
       expect(result.p1.sublist(result.p1.length - 2), result.p1.sublist(0, 2));
     });
 
@@ -141,7 +141,7 @@ void main() {
       expect(result.gk5[2], closeTo(1422.4731483885248, 1e-7));
     });
 
-    test('rsPL.secMax keeps original local total-eclipse contacts', () {
+    test('rsPL.secMax reproduces local total-eclipse contacts', () {
       // Reykjavík, 2026-08-12 total solar eclipse. Inputs are radians / km.
       rsPL.secMax(
         9719.5,
@@ -151,15 +151,15 @@ void main() {
       );
 
       expect(rsPL.LX, '全');
-      expect(rsPL.sT[0], closeTo(9720.200267634398, 1e-7));
-      expect(rsPL.sT[1], closeTo(9720.243021296714, 1e-7));
-      expect(rsPL.sT[2], closeTo(9720.283894982804, 1e-7));
-      expect(rsPL.sT[3], closeTo(9720.242642616087, 1e-7));
-      expect(rsPL.sT[4], closeTo(9720.243397911465, 1e-7));
-      expect(rsPL.sf, closeTo(1.0023036377048065, 1e-8));
-      expect(rsPL.dur, closeTo(.000755295377530274, 1e-8));
-      expect(rsPL.P1, closeTo(5.203423026330999, 1e-8));
-      expect(rsPL.V2, closeTo(1.6129579828094092, 1e-8));
+      expect(rsPL.sT[0], closeTo(9720.200267520217, 1e-7));
+      expect(rsPL.sT[1], closeTo(9720.243021235154, 1e-7));
+      expect(rsPL.sT[2], closeTo(9720.283894971402, 1e-7));
+      expect(rsPL.sT[3], closeTo(9720.24264237984, 1e-7));
+      expect(rsPL.sT[4], closeTo(9720.243398024477, 1e-7));
+      expect(rsPL.sf, closeTo(1.002305901945704, 1e-8));
+      expect(rsPL.dur, closeTo(0.0007556446362286806, 1e-8));
+      expect(rsPL.P1, closeTo(5.203425664425508, 1e-8));
+      expect(rsPL.V2, closeTo(1.6129565068975438, 1e-8));
       // sT is TT, but the source-compatible sun_s/sun_j fields are UT.
       expect(rsPL.sun_s, closeTo(9719.714850370961, 1e-7));
       expect(rsPL.sun_j, closeTo(9720.412456485145, 1e-7));
@@ -173,16 +173,16 @@ void main() {
       expect(rsPL.Vb, '306千米');
       // Dart VM 与 V8 对超大恒星时参数的三角函数归约略有差异；弧秒级
       // 误差不影响寿星算法的南北界结果，因此采用 1e-6 弧度容差。
-      expect(rsPL.V[0], closeTo(-.4699499723015208, 1e-6));
+      expect(rsPL.V[0], closeTo(-.4699434280287562, 1e-6));
       expect(rsPL.V[1], closeTo(1.2178444085422377, 1e-6));
-      expect(rsPL.V[2], closeTo(-.4036615258760605, 1e-6));
-      expect(rsPL.V[3], closeTo(1.2269258388314244, 1e-6));
-      expect(rsPL.V[4], closeTo(-.5310773707920191, 1e-6));
-      expect(rsPL.V[5], closeTo(1.2079363730922204, 1e-6));
+      expect(rsPL.V[2], closeTo(-.40365521367724, 1e-6));
+      expect(rsPL.V[3], closeTo(1.2269258039492847, 1e-6));
+      expect(rsPL.V[4], closeTo(-.5310708272541262, 1e-6));
+      expect(rsPL.V[5], closeTo(1.2079363737107127, 1e-6));
       expect(rsPL.V[6], 100);
       expect(rsPL.V[7], 100);
-      expect(rsPL.V[8], closeTo(-1.4797593154342437, 1e-6));
-      expect(rsPL.V[9], closeTo(.6965150586603215, 1e-6));
+      expect(rsPL.V[8], closeTo(-1.4797527913013298, 1e-6));
+      expect(rsPL.V[9], closeTo(0.6965150342529189, 1e-6));
     });
 
     test('rsPL uses the original NASA lunar-radius ratio', () {
@@ -197,9 +197,9 @@ void main() {
       );
 
       expect(rsPL.LX, '全');
-      expect(rsPL.b1, closeTo(1.026574020633769, 1e-8));
-      expect(rsPL.sT[3], closeTo(6442.22118068683, 1e-7));
-      expect(rsPL.sT[4], closeTo(6442.222499303724, 1e-7));
+      expect(rsPL.b1, closeTo(1.0265744058072543, 1e-8));
+      expect(rsPL.sT[3], closeTo(6442.221182548006, 1e-7));
+      expect(rsPL.sT[4], closeTo(6442.222501107794, 1e-7));
     });
 
     test('rsPL retains contacts during polar day', () {

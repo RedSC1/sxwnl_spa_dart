@@ -92,7 +92,7 @@ void main() {
     expect(days[1].Mz, '01:38:43');
   });
 
-  test('xingX structured positions match the original eph.js chain', () {
+  test('xingX positions use the fitted ΔT for observer parallax', () {
     const lon = 116.3833 * 3.141592653589793 / 180;
     const lat = 39.9 * 3.141592653589793 / 180;
     final jupiter = xingXPosition(4, 9500, lon, lat);
@@ -104,16 +104,16 @@ void main() {
     expect(jupiter.apparentEquatorial[0], closeTo(1.965828691022156, 1e-14));
     expect(jupiter.geocentricDistance, closeTo(4.235406145956073, 1e-14));
     expect(jupiter.lightDistance, closeTo(4.2353931810880745, 1e-14));
-    expect(jupiter.visualDistance, closeTo(4.235424312070975, 1e-14));
-    expect(jupiter.horizontal[0], closeTo(1.4484733917594301, 1e-11));
-    expect(jupiter.horizontal[1], closeTo(0.47358255561874724, 1e-11));
+    expect(jupiter.visualDistance, closeTo(4.235424312298823, 1e-14));
+    expect(jupiter.horizontal[0], closeTo(1.4484687186018324, 1e-11));
+    expect(jupiter.horizontal[1], closeTo(0.4735765688901481, 1e-11));
     final moon = xingXPosition(10, 9500, lon, lat);
     expect(moon.apparentEcliptic[0], closeTo(2.0759709333819956, 1e-14));
     expect(moon.apparentEcliptic[1], closeTo(0.058857452205986, 1e-14));
     expect(moon.apparentEquatorial[0], closeTo(2.126442676141616, 1e-12));
     expect(moon.geocentricDistance, closeTo(366009.08624007454, 1e-8));
     expect(moon.lightDistance, closeTo(365999.5904727084, 1e-8));
-    expect(moon.visualDistance, closeTo(363770.6150434912, 1e-8));
+    expect(moon.visualDistance, closeTo(363770.6502151559, 1e-8));
     expect(xingX(4, 9500, lon, lat), contains('视赤经'));
   });
 
