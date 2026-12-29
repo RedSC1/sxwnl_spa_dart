@@ -8,7 +8,7 @@
 
 本项目的农历、节气、日月食、行星、恒星及实时日月位置等主天文历法计算，均以寿星天文历（万年历）[sxwnl](https://github.com/sxwnl/sxwnl) 为原始算法来源并进行 Dart 移植；独立的日出日落、真太阳时和日上中天接口另提供基于 [dart-spa](https://github.com/pingbird/dart-spa) 的 SPA 路径，并做了适配与调整。两套算法不应混用于同一条寿星历法计算链。详见下方的[项目沿革：为什么同时内置两套算法？](#why-two-architectures)。
 
-> **开发版 ΔT 变更（未发布）**　2012–2050 年的分段系数已用 Skyfield 1.51 内置数据重新拟合，保留原有节点值和 2050 年后的外推公式。可用 [拟合脚本](tool/fit_delta_t.py) 复现。下文 2026 年历书对照和寿星 JS 对比统计沿用修订前的结果。新表会改变部分时刻及地平坐标，逐项对拍时需给 JS 加载相同的 ΔT 表。
+> **1.0.3 ΔT 修正**　2012–2050 年的分段系数与[寿星上游 PR #14](https://github.com/sxwnl/sxwnl/pull/14) 一致。修复 2016 年交界处的跳变，保留原有节点值和 2050 年后的外推公式，2026 年备用节点默认关闭。详见[拟合脚本](tool/fit_delta_t.py)和[历表回归说明](test/fixtures/pmo/README.md)。下文旧版对照统计未重算。
 
 ## ✨ 特性
 
@@ -31,7 +31,7 @@
 
 ```yaml
 dependencies:
-  sxwnl_spa_dart: ^1.0.1
+  sxwnl_spa_dart: ^1.0.3
 ```
 
 > `0.18.1` 起，`LunarDate.lunarYear` 对外语义真正统一为天文纪年（含公元 0 年）。
@@ -612,7 +612,7 @@ The core Chinese-calendar, solar-term, eclipse, planetary, lunar-position, and s
 
 ```yaml
 dependencies:
-  sxwnl_spa_dart: ^1.0.1
+  sxwnl_spa_dart: ^1.0.3
 ```
 
 ### Quick Start
