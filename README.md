@@ -8,6 +8,8 @@
 
 天文历法计算参考寿星天文历（万年历）[sxwnl](https://github.com/sxwnl/sxwnl)，太阳位置算法参考 [dart-spa](https://github.com/pingbird/dart-spa) 并做了深度适配与调整。
 
+> **0.18.7 ΔT 修正**　2012–2050 年的分段系数与[寿星上游 PR #14](https://github.com/sxwnl/sxwnl/pull/14) 一致。修复 2016 年交界处的跳变，保留原有节点值和 2050 年后的外推公式，2026 年备用节点默认关闭。详见[拟合脚本](tool/fit_delta_t.py)和[历表回归说明](test/fixtures/pmo/README.md)。下文旧版对照统计未重算。
+
 ## ✨ 特性
 
 *   **农历转换**：`LunarDate` 支持阳历 ↔ 农历双向转换，兼容历史特殊月名
@@ -24,7 +26,7 @@
 
 ```yaml
 dependencies:
-  sxwnl_spa_dart: ^0.18.5
+  sxwnl_spa_dart: ^0.18.7
 ```
 
 > `0.18.1` 起，`LunarDate.lunarYear` 对外语义真正统一为天文纪年（含公元 0 年）。
@@ -329,7 +331,7 @@ Chinese calendar & astronomical calculations library based on sxwnl + SPA.
 
 ```yaml
 dependencies:
-  sxwnl_spa_dart: ^0.18.5
+  sxwnl_spa_dart: ^0.18.7
 ```
 
 ### Quick Start
